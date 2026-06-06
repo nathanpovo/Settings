@@ -69,6 +69,36 @@ https://github.com/microsoft/terminal/issues/1918
 https://github.com/TheFern2/windows-terminal-icons
 https://github.com/microsoft/terminal/tree/main/src/cascadia/CascadiaPackage/ProfileIcons
 
+# Git
+
+### `.git-blame-ignore-revs`
+
+The `.git-blame-ignore-revs` file at the root directory of a repository can be used to easily exclude commits that are not helpful in git blame (such as running `prettier` or `CSharpier` in the repo).
+
+If using a **`git` version equal to or greater than `2.53.0`**, run the command:
+
+```powershell
+git config --global blame.ignoreRevsFile ':(optional).git-blame-ignore-revs'
+```
+
+This will set the `blame.ignoreRevsFile` git option to use `.git-blame-ignore-revs` if it is found in the repository. If the file is not found, git blame will continue working as usual.
+
+If using a **`git` version lower than `2.53.0`**, run the command inside the repository:
+
+```powershell
+git config blame.ignoreRevsFile .git-blame-ignore-revs
+```
+
+This will work if you are on a branch that has the file `.git-blame-ignore-revs`. For that reason, **it is better to set the optional global config** specified above.
+
+#### References
+
+https://docs.github.com/en/repositories/working-with-files/using-files/viewing-and-understanding-files#ignore-commits-in-the-blame-view
+
+https://paul.af/git-blame-ignore-revs
+
+https://stackoverflow.com/questions/70435937/git-blame-with-optional-ignorerevsfile
+
 # Fork
 
 ### Set up synchronized settings
