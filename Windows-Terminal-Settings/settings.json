@@ -6,14 +6,6 @@
         {
             "command": 
             {
-                "action": "selectOutput",
-                "direction": "prev"
-            },
-            "id": "User.selectOutput.D3F0B923"
-        },
-        {
-            "command": 
-            {
                 "action": "copy",
                 "singleLine": false
             },
@@ -23,13 +15,17 @@
             "command": 
             {
                 "action": "selectOutput",
+                "direction": "prev"
+            },
+            "id": "User.selectOutput.D3F0B923"
+        },
+        {
+            "command": 
+            {
+                "action": "selectOutput",
                 "direction": "next"
             },
             "id": "User.selectOutput.2A0DA8E0"
-        },
-        {
-            "command": "find",
-            "id": "User.find"
         },
         {
             "command": 
@@ -41,16 +37,12 @@
             "id": "User.splitPane.A6751878"
         },
         {
-            "command": "paste",
-            "id": "User.paste"
+            "command": "find",
+            "id": "User.find"
         },
         {
-            "command": 
-            {
-                "action": "scrollToMark",
-                "direction": "next"
-            },
-            "id": "User.scrollToMark.2A0DA8E0"
+            "command": "paste",
+            "id": "User.paste"
         },
         {
             "command": 
@@ -63,10 +55,10 @@
         {
             "command": 
             {
-                "action": "selectCommand",
+                "action": "scrollToMark",
                 "direction": "next"
             },
-            "id": "User.selectCommand.2A0DA8E0"
+            "id": "User.scrollToMark.2A0DA8E0"
         },
         {
             "command": 
@@ -75,6 +67,14 @@
                 "direction": "prev"
             },
             "id": "User.selectCommand.D3F0B923"
+        },
+        {
+            "command": 
+            {
+                "action": "selectCommand",
+                "direction": "next"
+            },
+            "id": "User.selectCommand.2A0DA8E0"
         }
     ],
     "autoHideWindow": false,
