@@ -51,6 +51,16 @@ Set-PSReadLineKeyHandler -Key Ctrl+Shift+b `
     [Microsoft.PowerShell.PSConsoleReadLine]::AcceptLine()
 }
 
+# This will add the command to history.
+Set-PSReadLineKeyHandler -Key Ctrl+e `
+                         -BriefDescription OpenCurrentDirectory `
+                         -LongDescription "Open current directory in file explorer" `
+                         -ScriptBlock {
+    [Microsoft.PowerShell.PSConsoleReadLine]::RevertLine()
+    [Microsoft.PowerShell.PSConsoleReadLine]::Insert("explorer .")
+    [Microsoft.PowerShell.PSConsoleReadLine]::AcceptLine()
+}
+
 #region Shell Integration
 
 # Based on the documentation for windows terminal
