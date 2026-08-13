@@ -38,7 +38,8 @@
             "folder_separator_icon": "<#c0c0c0>/</>",
             "hide_root_location": true,
             "mapped_locations": {
-              "C:\\repos": "repos"
+              "C:\\repos": "repos",
+              "D:\\repos": "repos"
             },
             "style": "full"
           },
