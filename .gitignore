@@ -5,3 +5,8 @@ Fork/*
 
 ## Allow the file used for custom commands
 !Fork/custom-commands.json
+
+# PowerShell
+## Modules are installed by PowerShell itself so there is no need to have them
+## in the repo.
+PowerShell/Modules/*
