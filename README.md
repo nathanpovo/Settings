@@ -82,6 +82,16 @@ https://paul.af/git-blame-ignore-revs
 
 https://stackoverflow.com/questions/70435937/git-blame-with-optional-ignorerevsfile
 
+### Long Path support in Windows
+
+[Enabling long path support in Windows](https://superuser.com/questions/1807770/how-to-enable-long-paths-on-windows-11-home) is not enough for `git` to pick up on the change. The following config change is required to turn on long path support in `git`:
+
+```powershell
+git config --global core.longpaths true
+```
+
+Without this config change, `git` will error out on cloning repos with long paths.
+
 # Fork
 
 ### Set up synchronized settings
