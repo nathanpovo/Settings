@@ -96,3 +96,54 @@ function prompt {
 }
 
 #endregion
+
+# https://github.com/fork-dev/TrackerWin/issues/416
+function Invoke-Fork {
+    param([string]$Path = '.')
+
+    # -LiteralPath so [ ] * ? in folder names aren't treated as wildcards
+    $resolved = Resolve-Path -LiteralPath $Path -ErrorAction Stop
+    if ($resolved.Provider.Name -ne 'FileSystem') {
+        throw "Not a file system path: $Path"
+    }
+    $resolvedPath = $resolved.ProviderPath
+
+    # Fork's window, if it's already running
+    $forkWindow = Get-Process -Name Fork -ErrorAction SilentlyContinue |
+        Where-Object MainWindowHandle -ne 0 |
+        Select-Object -First 1 -ExpandProperty MainWindowHandle
+
+    # Call the real executable, not the Velopack stub one folder up,
+    # which loses the path and starts a new window. Started this way
+    # (rather than with &) so we get a process object to wait on.
+    $startInfo = [System.Diagnostics.ProcessStartInfo]::new("$env:LOCALAPPDATA\Fork\current\Fork.exe")
+    $startInfo.ArgumentList.Add($resolvedPath)
+    $startInfo.WorkingDirectory = (Get-Location -PSProvider FileSystem).ProviderPath
+    $forkProcess = [System.Diagnostics.Process]::Start($startInfo)
+
+    # Fork takes the repo but doesn't restore a minimized window
+    if ($forkWindow) {
+        # The new process hands the repo to the running Fork and exits.
+        # Wait for that, so the restore happens after the handoff.
+        [void]$forkProcess.WaitForExit(5000)
+
+        # IsIconic (is the window minimized?) and ShowWindowAsync (restore it)
+        # are Windows API functions with no PowerShell equivalent, so Add-Type
+        # compiles a C# wrapper for them. Compiling takes a moment, so it is
+        # done here rather than when the profile loads.
+        # https://stackoverflow.com/questions/42566799/how-to-bring-focus-to-window-by-process-name/58548853#58548853
+        if (-not ('Win32.ForkWindow' -as [type])) {
+            Add-Type -Namespace Win32 -Name ForkWindow -MemberDefinition @'
+[DllImport("user32.dll")] public static extern bool IsIconic(IntPtr hWnd);
+[DllImport("user32.dll")] public static extern bool ShowWindowAsync(IntPtr hWnd, int nCmdShow);
+'@
+        }
+        # SW_RESTORE returns the window to how it was before it was minimized,
+        # so a maximized Fork comes back maximized.
+        if ([Win32.ForkWindow]::IsIconic($forkWindow)) {
+            [void][Win32.ForkWindow]::ShowWindowAsync($forkWindow, 9)  # SW_RESTORE
+        }
+    }
+    $forkProcess.Dispose()
+}
+Set-Alias fork Invoke-Fork
