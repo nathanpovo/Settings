@@ -54,6 +54,22 @@ https://github.com/microsoft/terminal/tree/main/src/cascadia/CascadiaPackage/Pro
 
 # Git
 
+### Set VS Code as the editor
+
+Set the global default editor using:
+
+```bash
+git config --global core.editor "code --wait"
+```
+
+verify with:
+
+```bash
+git config --global -e
+```
+
+Reference https://stackoverflow.com/questions/30024353/how-can-i-use-visual-studio-code-as-the-default-editor-for-git
+
 ### `.git-blame-ignore-revs`
 
 The `.git-blame-ignore-revs` file at the root directory of a repository can be used to easily exclude commits that are not helpful in git blame (such as running `prettier` or `CSharpier` in the repo).
