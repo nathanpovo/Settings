@@ -36,6 +36,12 @@ Register-ArgumentCompleter -Native -CommandName dotnet -ScriptBlock {
         }
 }
 
+# Completions for the Aspire CLI
+# https://github.com/microsoft/aspire/blob/047cb82d1545846d34faa4543ecbd80ef43595e3/src/Aspire.Cli/README.md#powershell-7
+if (Get-Command aspire -ErrorAction SilentlyContinue) {
+    aspire completions script pwsh | Out-String | Invoke-Expression
+}
+
 # https://learn.microsoft.com/en-us/powershell/scripting/learn/shell/using-keyhandlers?view=powershell-7.5
 # https://www.hanselman.com/blog/you-should-be-customizing-your-powershell-prompt-with-psreadline
 # https://learn.microsoft.com/en-us/powershell/module/psreadline/set-psreadlinekeyhandler?view=powershell-7.5&viewFallbackFrom=powershell-7.2#example-2-bind-a-key-to-a-script-block
